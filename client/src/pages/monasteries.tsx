@@ -91,6 +91,12 @@ export default function Monasteries() {
       scrollThrottle = requestAnimationFrame(() => {
         scrollYRef.current = window.scrollY;
         
+        // Update parallax background position via DOM ref for performance
+        if (filterSectionRef.current) {
+          const parallaxY = Math.min(Math.max(30 + (scrollYRef.current * 0.2), 0), 70);
+          filterSectionRef.current.style.backgroundPosition = `center ${parallaxY}%`;
+        }
+        
         // Update hover effects during scroll
         if (scrollRafId) cancelAnimationFrame(scrollRafId);
         scrollRafId = requestAnimationFrame(() => {
@@ -343,7 +349,6 @@ export default function Monasteries() {
         className="py-6 bg-cover bg-center bg-no-repeat border-b border-gray-200 relative overflow-hidden"
         style={{
           backgroundImage: `url(${filterBgImage})`,
-          backgroundPosition: `center ${Math.min(Math.max(30 + (scrollY * 0.2), 0), 70)}%`,
           backgroundSize: 'cover',
           backgroundAttachment: 'scroll'
         }}
