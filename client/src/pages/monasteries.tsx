@@ -29,7 +29,6 @@ export default function Monasteries() {
   const preloadedImages = useRef(new Set<string>());
   const cursorPositionRef = useRef({ x: 0, y: 0 });
   const scrollYRef = useRef(0);
-  const parallaxBgRef = useRef<HTMLDivElement>(null);
   const filterSectionRef = useRef<HTMLDivElement>(null);
 
   const { data: monasteries, isLoading } = useQuery<Monastery[]>({
@@ -109,6 +108,11 @@ export default function Monasteries() {
 
     // Initial hover check
     updateHoverEffects();
+    
+    // Set initial parallax position
+    if (filterSectionRef.current) {
+      filterSectionRef.current.style.backgroundPosition = 'center 30%';
+    }
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('scroll', handleScroll, { passive: true });
